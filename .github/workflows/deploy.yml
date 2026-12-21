@@ -1,55 +1,55 @@
-name: Desplegar en notradi.es
+
+name: Deploy Notradi Web
 
 on:
   push:
-    branches: [main]
-  workflow_dispatch: # permite lanzarlo a mano desde la pestaña Actions
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
-  group: deploy-notradi
+  group: notradi-web-production
   cancel-in-progress: false
 
 jobs:
-  deploy-es:
-    runs-on: ubuntu-latest
+  deploy:
+    runs-on:
+      - self-hosted
+      - linux
+      - notradi-deploy
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
 
-      - name: Subir por FTP a notradi.es
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftp
-          server-dir: ${{ secrets.FTP_SERVER_DIR }}
-          # Solo sube lo que ha cambiado desde el último despliegue.
-          # Nunca toca los archivos que solo existen en el servidor (config.php, secretos).
-          exclude: |
-            **/.git*
-            **/.git*/**
-            .github/**
-            README.md
-            privado/config.php
+      - name: Comprobar Docker
+        run: docker info
 
-  deploy-com:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+      - name: Construir imagen
+        run: |
+          docker build \
+            -t notradi-html:${{ github.sha }} \
+            .
 
-      - name: Subir por FTP a notradi.com
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER_COM }}
-          username: ${{ secrets.FTP_USERNAME_COM }}
-          password: ${{ secrets.FTP_PASSWORD_COM }}
-          protocol: ftp
-          server-dir: ${{ secrets.FTP_SERVER_DIR_COM }}
-          # Solo sube lo que ha cambiado desde el último despliegue.
-          # Nunca toca los archivos que solo existen en el servidor (config.php, secretos).
-          exclude: |
-            **/.git*
-            **/.git*/**
-            .github/**
-            README.md
-            privado/config.php
+      - name: Actualizar contenedor
+        run: |
+          set -e
+
+          docker stop notradi-web-publica
+          docker rm notradi-web-publica
+
+          docker run -d \
+            --name notradi-web-publica \
+            --restart unless-stopped \
+            -p 172.20.10.224:8082:80 \
+            notradi-html:${{ github.sha }}
+
+      - name: Comprobar despliegue
+        run: |
+          curl --fail \
+            --retry 5 \
+            --retry-delay 2 \
+            http://172.20.10.224:8082/
