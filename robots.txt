@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /api/
+Disallow: /privado/
+Disallow: /tools/
+
+Sitemap: https://notradi.es/sitemap.xml

@@ -1,0 +1,74 @@
+# =====================================================================
+# NOTRA · .htaccess (Apache / LiteSpeed: Hostinger, Arsys, etc.)
+# Caché, cabeceras de seguridad, compresión, tipos MIME y redirecciones.
+# =====================================================================
+Options -Indexes
+DirectoryIndex index.html
+AddDefaultCharset utf-8
+
+# ---------- Tipos MIME ----------
+<IfModule mod_mime.c>
+  AddType video/mp4 .mp4
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+  AddType application/manifest+json .webmanifest
+  AddType image/x-icon .ico
+</IfModule>
+
+# ---------- Redirecciones ----------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # HTTPS obligatorio (actívalo cuando el certificado SSL esté instalado)
+  # RewriteCond %{HTTPS} off
+  # RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Dominio sin www (actívalo si se usa notradi.es como principal)
+  # RewriteCond %{HTTP_HOST} ^www\.notradi\.es$ [NC]
+  # RewriteRule ^ https://notradi.es%{REQUEST_URI} [L,R=301]
+
+  # Nunca servir herramientas, documentación ni la carpeta privada
+  RewriteRule ^(tools|privado)(/|$) - [F,L]
+  RewriteRule ^README\.md$ - [F,L]
+  RewriteRule (^|/)\.(?!well-known/) - [F,L]
+</IfModule>
+
+# ---------- Cabeceras de seguridad ----------
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'"
+  # Con HTTPS activo y estable, activa HSTS:
+  # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+  # HTML siempre fresco; CSS/JS con ?v= en index.html → caché larga
+  <FilesMatch "\.(html|php)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# ---------- Caché ----------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 week"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/x-icon "access plus 1 month"
+  ExpiresByType video/mp4 "access plus 1 month"
+  ExpiresByType application/manifest+json "access plus 1 week"
+</IfModule>
+
+# ---------- Compresión ----------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript text/javascript application/json image/svg+xml application/manifest+json
+</IfModule>

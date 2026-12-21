@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es-ES" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notradi · Tu comunicación, mejor organizada</title>
+<meta name="description" content="Notradi es la plataforma editorial que centraliza notas de prensa, publicaciones, envíos y seguimiento editorial en un único espacio de trabajo.">
+<meta name="theme-color" content="#0A0B0D">
+<link rel="canonical" href="https://notradi.es/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Notradi">
+<meta property="og:title" content="Notradi · Tu comunicación, mejor organizada">
+<meta property="og:description" content="Notas de prensa con borrador con IA, revisión editorial, envíos programados, calendario de redes, noticias y analíticas en un único espacio de trabajo.">
+<meta property="og:url" content="https://notradi.es/">
+<meta property="og:image" content="https://notradi.es/assets/img/og-notra.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Notradi · Tu comunicación, mejor organizada">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="css/style.css?v=20261221">
+<script>
+  /* Antes de pintar: activa las mejoras con JS y decide si se muestra la intro (una vez por sesión). */
+  (function (d) {
+    var c = d.documentElement, intro = false;
+    c.classList.remove('no-js'); c.classList.add('js');
+    try {
+      var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      intro = !rm && !sessionStorage.getItem('notra-intro') && !/^#legal-/.test(location.hash);
+    } catch (e) { intro = false; }
+    if (intro) c.classList.add('intro-on');
+    // Precarga de las fuentes principales (no en file://, donde el navegador la bloquea)
+    if (location.protocol !== 'file:') ['francy-latin-400-normal', 'bagier-latin-400-normal', 'raleway-latin-400-normal'].forEach(function (f) {
+      var l = d.createElement('link'); l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous';
+      l.href = 'assets/fonts/' + f + '.woff2'; d.head.appendChild(l);
+    });
+  })(document);
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": "https://notradi.es/#org", "name": "Notradi", "url": "https://notradi.es/", "logo": "https://notradi.es/assets/img/icon-512.png" },
+    { "@type": "WebSite", "@id": "https://notradi.es/#web", "url": "https://notradi.es/", "name": "Notradi", "inLanguage": "es-ES", "publisher": { "@id": "https://notradi.es/#org" } },
+    { "@type": "SoftwareApplication", "name": "Notradi", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://app.notradi.es/", "publisher": { "@id": "https://notradi.es/#org" } }
+  ]
+}
+</script>
+</head>
+<body data-scene="light">
+
+<!-- ================= Sprite de iconos (toman el color del texto) ================= -->
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 12h6M10 16h6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3l1.8 4.7 4.7 1.8-4.7 1.8L11 16l-1.8-4.7L4.5 9.5l4.7-1.8zM18.5 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+  <symbol id="i-review" viewBox="0 0 24 24"><path d="M14 3H7v18h10V6.5zM9.5 13.5l2 2 3.5-4"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6 6 0 0 1 3.5 5.8"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+  <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7M7 16h4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-org" viewBox="0 0 24 24"><path d="M3 21h18M4 10h16M12 3l9 5H3zM6 10v8M10 10v8M14 10v8M18 10v8"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M5 21V4h10v17M15 9h4v12M8 8h1M11 8h1M8 12h1M11 12h1M8 16h1M11 16h1M3 21h18"/></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h2l5 4V5L6 9H4a1 1 0 0 0-1 1zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-login" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l4 4-4 4M14 12H3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-s-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.01M12 17v-3.8a2.2 2.2 0 0 1 4.4 0V17M12 10.5V17"/></symbol>
+  <symbol id="i-s-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.7v.01"/></symbol>
+  <symbol id="i-s-facebook" viewBox="0 0 24 24"><path d="M14 21v-7h3l.5-3.5H14V8.6c0-1 .4-1.6 1.7-1.6H18V4.1A21 21 0 0 0 15.3 4C12.6 4 11 5.6 11 8.4v2.1H8V14h3v7"/></symbol>
+  <symbol id="i-s-x" viewBox="0 0 24 24"><path d="M4 4h4.5L20 20h-4.5zM20 4l-6.6 7.4M4 20l6.6-7.4"/></symbol>
+  <symbol id="i-s-youtube" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="4"/><path d="M10.5 9.5v5l4-2.5z"/></symbol>
+  <symbol id="i-s-telegram" viewBox="0 0 24 24"><path d="M21 4 3 11l6 2.4M21 4l-3.2 16-6.3-5.2M21 4 9 13.4V19l2.8-2.8"/></symbol>
+</svg>
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<!-- ================= Intro de entrada (solo una vez por sesión) ================= -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro__panel">
+    <div class="shapes shapes--intro">
+      <i class="sh sh--band sh-slate" style="--x:4%;--y:10%;--w:40vmin;--r:35deg;--f:0;--mx:-6%;--my:6%"></i>
+      <i class="sh sh--dot sh-mist" style="--x:88%;--y:6%;--w:26vmin;--f:1;--mx:96%;--my:4%"></i>
+      <i class="sh sh--pill sh-coal" style="--x:97%;--y:84%;--w:11vmin;--f:2;--mx:102%;--my:90%"></i>
+      <i class="sh sh--dot sh-mist" style="--x:8%;--y:92%;--w:18vmin;--f:3;--mx:4%;--my:96%"></i>
+    </div>
+    <p class="intro__hello"><span class="intro__w intro__w--acc">Hola,</span> <span class="intro__w">te damos la bienvenida a Notradi</span></p>
+    <div class="intro__mark">
+      <img src="assets/img/notradi-wordmark.webp" alt="" width="720" height="164">
+      <span class="intro__pct" data-intro-pct>0 %</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Fondo orgánico fijo ================= -->
+<canvas class="bg-canvas" id="bg-canvas" aria-hidden="true"></canvas>
+
+<!-- ================= Cabecera ================= -->
+<header class="header" id="header">
+  <div class="header__inner">
+    <a class="brand" href="#inicio" aria-label="Notradi, ir al inicio">
+      <span class="brand__logo">
+        <img src="assets/img/notradi-wordmark-fog.webp" alt="Notradi" width="720" height="164">
+        <span class="brand__shine" aria-hidden="true"><img src="assets/img/notradi-wordmark-fog.webp" alt="" width="720" height="164"></span>
+        <span class="brand__spark" aria-hidden="true"></span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <ul>
+        <li><a href="#que-es">Qué es</a></li>
+        <li><a href="#funciones">Funciones</a></li>
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#para-quien">Para quién</a></li>
+        <li><a href="#recorrido">Recorrido</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="header__tools">
+      <p class="clock" aria-label="Hora local"><span data-clock-city>Sevilla</span> <time data-clock>--:--</time></p>
+      <a class="header__login" href="https://app.notradi.es/" rel="noopener">Acceder<svg class="ico" aria-hidden="true"><use href="#i-login"/></svg></a>
+      <a class="btn btn--solid btn--sm header__cta" href="#contacto">Hablemos<svg class="ico ico--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><i></i></div>
+</header>
+
+<!-- ================= Menú a pantalla completa ================= -->
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menú" hidden>
+  <div class="menu__top">
+    <img class="menu__logo" src="assets/img/notradi-wordmark-fog.webp" alt="Notradi" width="720" height="164">
+    <button class="menu__close" type="button" aria-label="Cerrar menú" data-menu-close><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <nav aria-label="Menú">
+    <ol class="menu__list">
+      <li><a href="#que-es"><span>02</span>Qué es Notradi</a></li>
+      <li><a href="#funciones"><span>03</span>Funciones</a></li>
+      <li><a href="#como-funciona"><span>04</span>Cómo funciona</a></li>
+      <li><a href="#para-quien"><span>05</span>Para quién</a></li>
+      <li><a href="#recorrido"><span>06</span>Recorrido</a></li>
+      <li><a href="#contacto"><span>07</span>Contacto</a></li>
+    </ol>
+  </nav>
+  <div class="menu__foot">
+    <a class="menu__mail" href="https://app.notradi.es/" data-menu-mail rel="noopener">Acceder a Notradi</a>
+    <p class="clock"><span data-clock-city>Sevilla</span> <time data-clock>--:--</time></p>
+  </div>
+</div>
+
+<!-- ================= Índice lateral (pantallas de 1800 px o más) ================= -->
+<nav class="side-index" aria-label="Secciones">
+  <ol>
+    <li><a href="#inicio"><span>01</span><b>Inicio</b></a></li>
+    <li><a href="#que-es"><span>02</span><b>Qué es</b></a></li>
+    <li><a href="#funciones"><span>03</span><b>Funciones</b></a></li>
+    <li><a href="#como-funciona"><span>04</span><b>Cómo funciona</b></a></li>
+    <li><a href="#para-quien"><span>05</span><b>Para quién</b></a></li>
+    <li><a href="#recorrido"><span>06</span><b>Recorrido</b></a></li>
+    <li><a href="#contacto"><span>07</span><b>Contacto</b></a></li>
+  </ol>
+  <i class="side-index__dot" aria-hidden="true"></i>
+</nav>
+
+<main id="contenido">
+
+<!-- =============================== 01 · INICIO =============================== -->
+<section class="scene hero" id="inicio" data-scene="light" aria-labelledby="hero-title">
+  <div class="hero__full" aria-hidden="true" data-hero-full>
+    <div class="hero__full-videos"></div>
+    <span class="hero__veil"></span>
+  </div>
+  <div class="shapes shapes--hero" aria-hidden="true" data-shapes>
+    <i class="sh sh--band sh-coal" style="--x:-1%;--y:15%;--w:24vmin;--r:45deg;--f:0;--mx:-4%;--my:13%"></i>
+    <i class="sh sh--pill sh-slate" style="--x:.5%;--y:46%;--w:12vmin;--f:1" data-m="hide"></i>
+    <i class="sh sh--dot sh-mist" style="--x:14%;--y:76%;--w:9vmin;--f:2" data-m="hide"></i>
+    <i class="sh sh--band sh-slate" style="--x:97%;--y:31%;--w:34vmin;--r:-48deg;--f:3;--mx:104%;--my:12%"></i>
+    <i class="sh sh--dot sh-mist" style="--x:90%;--y:71%;--w:15vmin;--f:4" data-m="hide"></i>
+    <i class="sh sh--pill sh-coal" style="--x:99.5%;--y:80%;--w:8vmin;--f:5" data-m="hide"></i>
+  </div>
+  <div class="hero__inner wrap" data-hero-block>
+    <p class="chapter chapter--pill" data-reveal="up"><i aria-hidden="true"></i>Plataforma editorial</p>
+    <h1 class="hero__title display" id="hero-title" data-lines>
+      <span class="line"><span>Tu comunicación,</span></span>
+      <span class="line"><span><span class="hero__thumb" data-hero-thumb aria-hidden="true"><span class="hero__thumb-videos"></span><span class="hero__thumb-ico"><svg class="ico"><use href="#i-expand"/></svg></span></span> <em>mejor</em> organizada</span></span>
+      <span class="line"><span>para <em class="rot" data-words="tu ayuntamiento|tu empresa|tu agencia|tu equipo"><span class="rot__w is-on">tu ayuntamiento</span></em></span></span>
+    </h1>
+    <button class="hero__vidbtn" type="button" data-hero-vidbtn>Ver vídeo a pantalla completa</button>
+    <p class="hero__lead" data-reveal="up">Notradi centraliza notas de prensa, publicaciones, envíos y seguimiento editorial en un único espacio de trabajo.</p>
+    <ul class="hero__tags" data-reveal="up" aria-label="Qué haces con Notradi">
+      <li>Redacta</li><li>Revisa</li><li>Difunde</li><li>Mide</li>
+    </ul>
+    <div class="hero__ctas">
+      <a class="btn btn--solid" href="#contacto" data-reveal="up">Pide una demo<svg class="ico ico--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--line" href="#funciones" data-reveal="up" style="--d:.12s">Explorar funciones</a>
+    </div>
+  </div>
+  <a class="hero__discover" href="#que-es" data-reveal="up"><span>Descubre</span><i aria-hidden="true"></i></a>
+  <div class="loop hero__loop" data-loop data-loop-speed="42" aria-hidden="true">
+    <ul class="loop__track">
+      <li>Notas de prensa</li><li>Revisión editorial</li><li>Envíos programados</li><li>Calendario de redes</li><li>Noticias y boletines</li><li>Analíticas</li><li>Roles y permisos</li>
+    </ul>
+  </div>
+  <p class="hero__note">Imágenes de la interfaz: capturas reales de app.notradi.es con una cuenta de prueba.</p>
+</section>
+
+<!-- =============================== 02 · QUÉ ES =============================== -->
+<section class="scene about" id="que-es" data-scene="dark" aria-labelledby="about-title">
+  <div class="wrap">
+    <header class="sec-head sec-head--center">
+      <p class="chapter" data-reveal="up">02 — Qué es Notradi</p>
+      <h2 class="display display--xl" id="about-title" data-lines>
+        <span class="line"><span>Una sola plataforma</span></span>
+        <span class="line"><span>para <em>todo el ciclo</em></span></span>
+        <span class="line"><span>de tu comunicación</span></span>
+      </h2>
+      <p class="lead" data-reveal="up">De la primera línea de la nota de prensa a su difusión y su seguimiento: redacción, revisión, envíos, redes y noticias en el mismo espacio de trabajo.</p>
+    </header>
+    <div data-mount="pilares"><!--mount:pilares--><div class="pillars" data-pillars><div class="pillars__list" role="tablist" aria-label="Pilares de Notradi" aria-orientation="vertical"><div class="pillar is-active" role="none" data-i="0"><button class="pillar__tab" type="button" role="tab" id="pt-0" aria-selected="true" aria-controls="pillar-stage" tabindex="0"><span class="pillar__num">01</span><span class="pillar__name">Crea</span></button><p class="pillar__text">Rellena los datos clave y Notradi redacta con IA un primer borrador de la nota de prensa. También puedes escribirla o dictarla, editarla con imágenes y exportarla en PDF con la plantilla de tu organización.</p><div class="pillar__inline media-brand" data-lazy-video><video muted loop playsinline preload="none" poster="assets/video/ui-nota.jpg" data-src="assets/video/ui-nota.mp4" aria-hidden="true"></video><span class="media-brand__lines" aria-hidden="true"></span></div></div><div class="pillar" role="none" data-i="1"><button class="pillar__tab" type="button" role="tab" id="pt-1" aria-selected="false" aria-controls="pillar-stage" tabindex="-1"><span class="pillar__num">02</span><span class="pillar__name">Coordina</span></button><p class="pillar__text">Cada nota queda en revisión hasta que alguien con permiso la aprueba o la rechaza. Los roles, los permisos y el calendario compartido ordenan el trabajo de todo el equipo.</p><div class="pillar__inline media-brand" data-lazy-video><video muted loop playsinline preload="none" poster="assets/video/ui-revision.jpg" data-src="assets/video/ui-revision.mp4" aria-hidden="true"></video><span class="media-brand__lines" aria-hidden="true"></span></div></div><div class="pillar" role="none" data-i="2"><button class="pillar__tab" type="button" role="tab" id="pt-2" aria-selected="false" aria-controls="pillar-stage" tabindex="-1"><span class="pillar__num">03</span><span class="pillar__name">Mide</span></button><p class="pillar__text">Busca noticias por palabras clave, territorio y fechas, descarga un boletín que resume cada noticia y sigue la evolución de tus redes por periodo y por publicación.</p><div class="pillar__inline media-brand" data-lazy-video><video muted loop playsinline preload="none" poster="assets/video/ui-noticias.jpg" data-src="assets/video/ui-noticias.mp4" aria-hidden="true"></video><span class="media-brand__lines" aria-hidden="true"></span></div></div></div><div class="pillars__aside"><div class="stage media-brand" id="pillar-stage" role="tabpanel" aria-labelledby="pt-0" aria-live="off"><div class="stage__media"><video class="stage__video is-active" muted loop playsinline preload="none" poster="assets/video/ui-nota.jpg" data-src="assets/video/ui-nota.mp4" aria-hidden="true"></video><video class="stage__video" muted loop playsinline preload="none" poster="assets/video/ui-revision.jpg" data-src="assets/video/ui-revision.mp4" aria-hidden="true"></video><video class="stage__video" muted loop playsinline preload="none" poster="assets/video/ui-noticias.jpg" data-src="assets/video/ui-noticias.mp4" aria-hidden="true"></video></div><span class="media-brand__lines" aria-hidden="true"></span><div class="stage__meta" aria-hidden="true"><span class="stage__count"><b data-stage-num>01</b> / 03</span><span class="stage__name" data-stage-name>Crea</span><span class="stage__bar"><i data-stage-bar></i></span></div></div></div></div><!--/mount:pilares--></div>
+  </div>
+</section>
+
+<!-- =============================== 03 · FUNCIONES =============================== -->
+<section class="scene features" id="funciones" data-scene="light" aria-labelledby="services-title">
+  <div class="wrap">
+    <header class="sec-head sec-head--split">
+      <div>
+        <p class="chapter" data-reveal="up">03 — Funciones</p>
+        <h2 class="display display--lg" id="services-title" data-lines>
+          <span class="line"><span>Del borrador al informe,</span></span>
+          <span class="line"><span><em>sin cambiar</em> de herramienta</span></span>
+        </h2>
+      </div>
+      <p class="lead" data-reveal="up">Nueve funciones agrupadas en tres momentos: redactar, coordinar, y difundir y medir. Pulsa cada tarjeta para ver el detalle.</p>
+    </header>
+    <div class="features__grid" data-mount="funciones"><!--mount:funciones--><ul class="bento-legend" role="list"><li><span class="bento-legend__num">3.1</span>Redactar</li><li><span class="bento-legend__num">3.2</span>Coordinar</li><li><span class="bento-legend__num">3.3</span>Difundir y medir</li></ul><div class="bento"><article class="feat feat--slate feat--xl" data-feat="notas" data-reveal="up" style="--d:0.00s"><div class="feat__top"><span class="feat__group">3.1 · Redactar</span><span class="feat__num">01</span></div><div class="feat__visual"><div class="fv fv-video" data-feat-video><video muted loop playsinline preload="none" poster="assets/video/ui-nota.jpg" data-src="assets/video/ui-nota.mp4" aria-hidden="true"></video></div></div><div class="feat__text"><h3 class="feat__title">Notas de prensa</h3><p class="feat__ben">Un primer borrador con IA en tono institucional, listo para revisar.</p></div><div class="feat__more"><p>Rellena título, subtítulo, fecha, contacto, palabras clave y descripción, y Notradi genera con IA un borrador en tono institucional.</p><p>Si lo prefieres, escribe el texto o díctalo con el micrófono. Después lo editas, añades imágenes y lo exportas en PDF con la plantilla de tu organización, listo para enviar.</p><a class="link-arrow" href="#contacto" data-interes="Notas de prensa">Pide información sobre esto<svg class="ico ico--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></div><button class="feat__open" type="button" aria-haspopup="dialog" data-feat-open="notas"><span class="sr-only">Ver el detalle de Notas de prensa</span><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button></article><article class="feat feat--mist feat--l" data-feat="redes" data-reveal="up" style="--d:0.08s"><div class="feat__top"><span class="feat__group">3.1 · Redactar</span><span class="feat__num">02</span></div><div class="feat__visual" aria-hidden="true"><div class="fv fv-nets"><span class="fv-nets__src"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-doc"/></svg>Nota de prensa</span><span class="fv-nets__ai"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>IA</span><ul><li style="--k:0">X</li><li style="--k:1">Instagram</li><li style="--k:2">Facebook</li><li style="--k:3">LinkedIn</li><li style="--k:4">Telegram</li></ul></div></div><div class="feat__text"><h3 class="feat__title">Publicaciones para redes</h3><p class="feat__ben">La misma nota, adaptada con IA a cada red social.</p></div><div class="feat__more"><p>A partir de la nota, Notradi propone con IA textos para X, Instagram, Facebook, LinkedIn y Telegram.</p><p>Las publicaciones se preparan en un editor con imágenes y vídeo, recorte, emojis, hashtags, enlaces, texto alternativo y primer comentario, y se programan desde el calendario.</p><a class="link-arrow" href="#contacto" data-interes="Publicaciones para redes">Pide información sobre esto<svg class="ico ico--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></div><button class="feat__open" type="button" aria-haspopup="dialog" data-feat-open="redes"><span class="sr-only">Ver el detalle de Publicaciones para redes</span><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button></article><article class="feat feat--coal feat--l" data-feat="revision" data-reveal="up" style="--d:0.16s"><div class="feat__top"><span class="feat__group">3.2 · Coordinar</span><span class="feat__num">03</span></div><div class="feat__visual" aria-hidden="true"><div class="fv fv-review"><div class="fv-doc"><b></b><i></i><i></i><i></i></div><span class="fv-chip fv-chip--rev"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>En revisión</span><span class="fv-chip fv-chip--ok"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Aprobada</span></div></div><div class="feat__text"><h3 class="feat__title">Revisión editorial</h3><p class="feat__ben">Nada sale sin el visto bueno de quien corresponde.</p></div><div class="feat__more"><p>Las notas quedan en revisión hasta que alguien con permiso las aprueba o las rechaza.</p><p>Filtra por estado, busca por título, consulta cada nota antes de decidir y descárgala cuando la necesites. Cada persona ve el estado de sus propias notas.</p><a class="link-arrow" href="#contacto" data-interes="Revisión editorial">Pide información sobre esto<svg class="ico ico--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></div><button class="feat__open" type="button" aria-haspopup="dialog" data-feat-open="revision"><span class="sr-only">Ver el detalle de Revisión editorial</span><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button></article><article class="feat feat--white feat--m" data-feat="calendario" data-reveal="up" style="--d:0.00s"><div class="feat__top"><span class="feat__group">3.2 · Coordinar</span><span class="feat__num">04</span></div><div class="feat__visual" aria-hidden="true"><div class="fv fv-cal"><div class="fv-cal__h"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div><div class="fv-cal__g"><i></i><i><b class="p-a" style="--k:1"></b></i><i></i><i></i><i></i><i><b class="p-b" style="--k:5"></b></i><i></i><i></i><i></i><i class="is-today"><b class="p-c" style="--k:9"></b></i><i><b class="p-a" style="--k:10"></b></i><i></i><i></i><i></i><i></i><i></i><i><b class="p-b" style="--k:16"></b></i><i></i><i></i><i><b class="p-c" style="--k:19"></b></i><i></i></div></div></div><div class="feat__text"><h3 class="feat__title">Calendario de publicaciones</h3><p class="feat__ben">Qué sale, dónde y cuándo, de un vistazo.</p></div><div class="feat__more"><p>Vista semanal, mensual o personalizada de las publicaciones programadas, filtrable por red social.</p><p>Crea una publicación nueva o edita una programada desde el mismo calendario, y revisa después su estado en el listado de publicaciones.</p><a class="link-arrow" href="#contacto" data-interes="Calendario de publicaciones">Pide información sobre esto<svg class="ico ico--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></div><button class="feat__open" type="button" aria-haspopup="dialog" data-feat-open="calendario"><span class="sr-only">Ver el detalle de Calendario de publicaciones</span><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button></article><article class="feat feat--mist feat--m" data-feat="equipo" data-reveal="up" style="--d:0.08s"><div class="feat__top"><span class="feat__group">3.2 · Coordinar</span><span class="feat__num">05</span></div><div class="feat__visual" aria-hidden="true"><ul class="fv fv-roles"><li style="--k:0"><span>Administrador</span><i class="fv-sw"></i></li><li style="--k:1"><span>Gestor</span><i class="fv-sw"></i></li><li style="--k:2"><span>Editor</span><i class="fv-sw"></i></li><li style="--k:3"><span>Usuario</span><i class="fv-sw"></i></li></ul></div><div class="feat__text"><h3 class="feat__title">Organización, roles y permisos</h3><p class="feat__ben">Cada persona del equipo, con su nivel de acceso.</p></div><div class="feat__more"><p>Usuarios con roles y permisos por función dentro de cada organización.</p><p>Decide quién gestiona o aprueba notas, quién gestiona contactos, correos o redes, quién envía comunicaciones y quién consulta las analíticas. La organización guarda sus datos, su logotipo y su plantilla.</p><a class="link-arrow" href="#contacto" data-interes="Organización, roles y permisos">Pide información sobre esto<svg class="ico ico--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></div><button class="feat__open" type="button" aria-haspopup="dialog" data-feat-open="equipo"><span class="sr-only">Ver el detalle de Organización, roles y permisos</span><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button></article><article class="feat feat--slate feat--m" data-feat="envios" data-reveal="up" style="--d:0.16s"><div class="feat__top"><span class="feat__group">3.3 · Difundir y medir</span><span class="feat__num">06</span></div><div class="feat__visual" aria-hidden="true"><div class="fv fv-send"><span class="fv-send__ring"></span><span class="fv-send__hub"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-mail"/></svg></span><b style="--x:66%;--y:18%;--dl:0.00s"></b><b style="--x:84%;--y:30%;--dl:0.50s"></b><b style="--x:72%;--y:50%;--dl:1.00s"></b><b style="--x:88%;--y:66%;--dl:1.50s"></b><b style="--x:68%;--y:82%;--dl:2.00s"></b><i style="--dx:44cqw;--dy:-32cqh;--dl:0.00s"></i><i style="--dx:62cqw;--dy:-20cqh;--dl:0.50s"></i><i style="--dx:50cqw;--dy:0cqh;--dl:1.00s"></i><i style="--dx:66cqw;--dy:16cqh;--dl:1.50s"></i><i style="--dx:46cqw;--dy:32cqh;--dl:2.00s"></i></div></div><div class="feat__text"><h3 class="feat__title">Envíos y contactos</h3><p class="feat__ben">Tu nota llega a los medios ahora o a la hora que elijas.</p></div><div class="feat__more"><p>Bandeja de envíos con grupos de contactos, adjuntos y envío inmediato o programado.</p><p>Importa tus contactos desde un archivo CSV o desde Google Contacts, adjunta la nota en PDF y consulta los mensajes recibidos, enviados y programados.</p><a class="link-arrow" href="#contacto" data-interes="Envíos y contactos">Pide información sobre esto<svg class="ico ico--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></div><button class="feat__open" type="button" aria-haspopup="dialog" data-feat-open="envios"><span class="sr-only">Ver el detalle de Envíos y contactos</span><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button></article><article class="feat feat--white feat--m" data-feat="noticias" data-reveal="up" style="--d:0.00s"><div class="feat__top"><span class="feat__group">3.3 · Difundir y medir</span><span class="feat__num">07</span></div><div class="feat__visual" aria-hidden="true"><div class="fv fv-news"><span class="fv-news__sheet"><b></b><i></i><i></i><i></i><i></i><i></i></span><span class="fv-news__beam"></span><span class="fv-news__ai"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>Resumen</span></div></div><div class="feat__text"><h3 class="feat__title">Noticias y boletines</h3><p class="feat__ben">Lo que se publica sobre ti, resumido en un boletín.</p></div><div class="feat__more"><p>Búsqueda de noticias por palabras clave, comunidad, provincia, localidad y fechas.</p><p>Descarga un boletín en PDF con las noticias encontradas y un resumen de cada una generado con IA.</p><a class="link-arrow" href="#contacto" data-interes="Noticias y boletines">Pide información sobre esto<svg class="ico ico--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></div><button class="feat__open" type="button" aria-haspopup="dialog" data-feat-open="noticias"><span class="sr-only">Ver el detalle de Noticias y boletines</span><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button></article><article class="feat feat--coal feat--m" data-feat="analiticas" data-reveal="up" style="--d:0.08s"><div class="feat__top"><span class="feat__group">3.3 · Difundir y medir</span><span class="feat__num">08</span></div><div class="feat__visual" aria-hidden="true"><div class="fv fv-chart"><span class="fv-chart__bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><svg class="fv-chart__line" viewBox="0 0 140 60" preserveAspectRatio="none"><path pathLength="1" d="M2,52 C20,48 28,40 42,38 S66,30 78,26 S104,14 138,6"/></svg></div></div><div class="feat__text"><h3 class="feat__title">Analíticas de redes</h3><p class="feat__ben">Mide qué funciona para decidir mejor.</p></div><div class="feat__more"><p>Seguidores, crecimiento, publicaciones, visitas y métricas por publicación.</p><p>Elige las redes y el periodo del informe y revisa la evolución en gráficos, junto a métricas como el crecimiento neto, los seguidores por día o el mejor día.</p><a class="link-arrow" href="#contacto" data-interes="Analíticas de redes">Pide información sobre esto<svg class="ico ico--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></div><button class="feat__open" type="button" aria-haspopup="dialog" data-feat-open="analiticas"><span class="sr-only">Ver el detalle de Analíticas de redes</span><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button></article><article class="feat feat--white feat--m" data-feat="escritorio" data-reveal="up" style="--d:0.16s"><div class="feat__top"><span class="feat__group">3.3 · Difundir y medir</span><span class="feat__num">09</span></div><div class="feat__visual" aria-hidden="true"><div class="fv fv-dash"><span class="fv-dash__t" style="--k:0"><b></b><span class="fv-dash__bars"><i></i><i></i><i></i><i></i><i></i></span></span><span class="fv-dash__t" style="--k:1"><b></b><span class="fv-dash__bars"><i></i><i></i><i></i><i></i><i></i></span></span><span class="fv-dash__t" style="--k:2"><b></b><span class="fv-dash__bars"><i></i><i></i><i></i><i></i><i></i></span></span></div></div><div class="feat__text"><h3 class="feat__title">Panel</h3><p class="feat__ben">Empieza el día sabiendo cómo está todo.</p></div><div class="feat__more"><p>Impactos semanales, notas de prensa, interacción, el resumen de tus notas, las últimas noticias y la actividad social en una sola vista.</p><p>Cada indicador se compara con la semana anterior. En el resumen de notas ves en qué estado está cada una y empiezas una nueva; la actividad social se consulta por red: Instagram, X, Facebook y LinkedIn.</p><a class="link-arrow" href="#contacto" data-interes="Panel">Pide información sobre esto<svg class="ico ico--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></div><button class="feat__open" type="button" aria-haspopup="dialog" data-feat-open="escritorio"><span class="sr-only">Ver el detalle de Panel</span><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button></article></div><!--/mount:funciones--></div>
+    <p class="note features__note">Las ilustraciones de las tarjetas son esquemas; los vídeos son capturas reales de la plataforma.</p>
+  </div>
+</section>
+
+<!-- =============================== 04 · CÓMO FUNCIONA =============================== -->
+<section class="scene how" id="como-funciona" data-scene="brand" aria-labelledby="how-title">
+  <div class="wrap">
+    <header class="sec-head sec-head--split">
+      <div>
+        <p class="chapter" data-reveal="up">04 — Cómo funciona</p>
+        <h2 class="display display--xl" id="how-title" data-lines>
+          <span class="line"><span>Un flujo,</span></span>
+          <span class="line"><span><em>cuatro fases</em></span></span>
+        </h2>
+      </div>
+      <p class="lead" data-reveal="up">Notradi acompaña cada nota en sus cuatro fases. Cada persona ve lo que le toca y en qué estado está cada pieza.</p>
+    </header>
+
+    <div class="proc-wrap" data-mount="proceso"><!--mount:proceso--><div class="proc" data-proc style="--steps:4"><div class="proc__line" aria-hidden="true"><i></i><b></b></div><ol class="proc__list"><li class="proc__step" style="--k:0"><span class="proc__node" aria-hidden="true"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-doc"/></svg></span><span class="proc__num" aria-hidden="true">01</span><h3 class="proc__title"><span class="sr-only">Fase 1: </span>Redactas</h3><p class="proc__tag">Borrador con IA o manual</p><p class="proc__text">Genera el borrador con IA, escríbelo o díctalo. Ajusta el texto en el editor y añade imágenes.</p></li><li class="proc__step" style="--k:1"><span class="proc__node" aria-hidden="true"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-review"/></svg></span><span class="proc__num" aria-hidden="true">02</span><h3 class="proc__title"><span class="sr-only">Fase 2: </span>Revisáis</h3><p class="proc__tag">Aprobar o rechazar</p><p class="proc__text">La nota queda en revisión. Quien tiene permiso la aprueba o la rechaza, y todo queda a la vista en Revisión editorial.</p></li><li class="proc__step" style="--k:2"><span class="proc__node" aria-hidden="true"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-mail"/></svg></span><span class="proc__num" aria-hidden="true">03</span><h3 class="proc__title"><span class="sr-only">Fase 3: </span>Difundes</h3><p class="proc__tag">Envíos y redes</p><p class="proc__text">Envíala a tus grupos de contactos al momento o programada, exporta el PDF con tu plantilla y programa las versiones para redes.</p></li><li class="proc__step" style="--k:3"><span class="proc__node" aria-hidden="true"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-chart"/></svg></span><span class="proc__num" aria-hidden="true">04</span><h3 class="proc__title"><span class="sr-only">Fase 4: </span>Mides</h3><p class="proc__tag">Noticias y analíticas</p><p class="proc__text">Sigue lo que publican los medios, descarga el boletín y revisa las analíticas de tus redes por periodo.</p></li></ol></div><!--/mount:proceso--></div>
+
+    <div class="sols" data-mount="soluciones"><!--mount:soluciones--><article class="sol" data-reveal="up"><div class="sol__media" role="img" aria-label="Captura real de Notradi: correo con la nota de prensa, listo para enviar o programar"><video muted loop playsinline preload="none" poster="assets/video/sol-envios.jpg" data-src="assets/video/sol-envios.mp4" aria-hidden="true"></video></div><div class="sol__text"><span class="sol__num">4.1</span><h3 class="sol__title">Envíos programados</h3><p>Prepara el envío con tus grupos de contactos, adjunta la nota en PDF y elige si sale ahora o a la hora que decidas.</p><a class="btn btn--line" href="#contacto" data-interes="Envíos programados">Pide información<svg class="ico ico--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></div></article><article class="sol sol--rev" data-reveal="side"><div class="sol__media" role="img" aria-label="Captura real de Notradi: búsqueda de noticias por palabra clave, comunidad y provincia, con descarga del boletín"><video muted loop playsinline preload="none" poster="assets/video/sol-boletin.jpg" data-src="assets/video/sol-boletin.mp4" aria-hidden="true"></video></div><div class="sol__text"><span class="sol__num">4.2</span><h3 class="sol__title">Boletín de noticias</h3><p>Combina palabras clave, territorio y fechas, revisa los resultados y descarga un boletín en PDF con un resumen de cada noticia.</p><a class="btn btn--line" href="#contacto" data-interes="Boletín de noticias">Pide información<svg class="ico ico--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></div></article><article class="sol" data-reveal="up"><div class="sol__media" role="img" aria-label="Captura real de Notradi: analíticas de redes con el periodo «Este mes»"><video muted loop playsinline preload="none" poster="assets/video/sol-analiticas.jpg" data-src="assets/video/sol-analiticas.mp4" aria-hidden="true"></video></div><div class="sol__text"><span class="sol__num">4.3</span><h3 class="sol__title">Analíticas de redes</h3><p>Elige redes y periodo, sigue la evolución de seguidores y publicaciones y baja al detalle de cada publicación.</p><a class="btn btn--line" href="#contacto" data-interes="Analíticas de redes">Pide información<svg class="ico ico--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></div></article><!--/mount:soluciones--></div>
+  </div>
+</section>
+
+<!-- =============================== 05 · PARA QUIÉN =============================== -->
+<section class="scene trust" id="para-quien" data-scene="light" aria-labelledby="trust-title">
+  <div class="wrap">
+    <header class="sec-head sec-head--center">
+      <p class="chapter" data-reveal="up">05 — Para quién</p>
+      <h2 class="display display--xl" id="trust-title" data-lines>
+        <span class="line"><span>Pensada para quien</span></span>
+        <span class="line"><span><em>comunica</em> cada día</span></span>
+      </h2>
+    </header>
+    <ul class="auds" role="list" data-mount="audiencias"><!--mount:audiencias--><li class="aud" data-reveal="scale" style="--d:0s"><span class="aud__icon"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-org"/></svg></span><h3 class="aud__name">Ayuntamientos y administraciones</h3><p>Notas institucionales con circuito de aprobación, envíos a medios y seguimiento de noticias por comunidad, provincia y localidad.</p></li><li class="aud" data-reveal="scale" style="--d:0.08s"><span class="aud__icon"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-building"/></svg></span><h3 class="aud__name">Empresas con área de comunicación</h3><p>Un espacio común para redactar, aprobar y difundir, con boletines de prensa y analíticas de redes para informar con datos.</p></li><li class="aud" data-reveal="scale" style="--d:0.16s"><span class="aud__icon"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-megaphone"/></svg></span><h3 class="aud__name">Agencias y gabinetes de prensa</h3><p>Calendario de varias redes, envíos programados y un equipo con roles y permisos para trabajar con orden.</p></li><!--/mount:audiencias--></ul>
+    <div class="trust__cols">
+      <div class="trust__col" data-reveal="up">
+        <h3 class="trust__h">Control y seguridad</h3>
+        <ul class="checks" role="list" data-mount="control"><!--mount:control--><li><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Revisión y aprobación antes de publicar</span></li><li><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Roles y permisos por función</span></li><li><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Verificación en dos pasos (2FA)</span></li><li><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Recuperación de contraseña</span></li><li><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Exportación en PDF con tu plantilla</span></li><!--/mount:control--></ul>
+      </div>
+      <div class="trust__col" data-reveal="up" style="--d:.1s">
+        <h3 class="trust__h">Canales</h3>
+        <ul class="pills" role="list" data-mount="canales"><!--mount:canales--><li>X</li><li>Instagram</li><li>Facebook</li><li>LinkedIn</li><li>Telegram</li><li>Correo electrónico</li><!--/mount:canales--></ul>
+      </div>
+    </div>
+    <div class="perms">
+      <h3 class="trust__h">Permisos que puedes asignar</h3>
+      <div class="loop loop--perms" data-loop data-loop-speed="34" data-mount="permisos"><!--mount:permisos--><ul class="loop__track" role="list"><li>Gestionar organizaciones<span class="loop__sep" aria-hidden="true"></span></li><li>Gestionar usuarios<span class="loop__sep" aria-hidden="true"></span></li><li>Gestionar roles<span class="loop__sep" aria-hidden="true"></span></li><li>Gestionar notas de prensa<span class="loop__sep" aria-hidden="true"></span></li><li>Aprobar notas de prensa<span class="loop__sep" aria-hidden="true"></span></li><li>Gestionar contactos<span class="loop__sep" aria-hidden="true"></span></li><li>Gestionar correos<span class="loop__sep" aria-hidden="true"></span></li><li>Gestionar conversaciones<span class="loop__sep" aria-hidden="true"></span></li><li>Ver notificaciones<span class="loop__sep" aria-hidden="true"></span></li><li>Gestionar redes sociales<span class="loop__sep" aria-hidden="true"></span></li><li>Gestionar feeds RSS<span class="loop__sep" aria-hidden="true"></span></li><li>Enviar comunicaciones<span class="loop__sep" aria-hidden="true"></span></li><li>Ver analíticas<span class="loop__sep" aria-hidden="true"></span></li></ul><!--/mount:permisos--></div>
+    </div>
+    <div class="clients" data-mount="clientes"><!--mount:clientes--><!--/mount:clientes--></div>
+  </div>
+</section>
+
+<!-- =============================== 06 · RECORRIDO =============================== -->
+<section class="scene tour-sec" id="recorrido" data-scene="dark" aria-labelledby="tour-title">
+  <div class="wrap">
+    <header class="sec-head sec-head--center">
+      <p class="chapter" data-reveal="up">06 — Recorrido</p>
+      <h2 class="display display--xl" id="tour-title" data-lines>
+        <span class="line"><span>Así es Notradi</span></span>
+        <span class="line"><span><em>por dentro</em></span></span>
+      </h2>
+      <p class="lead" data-reveal="up">Estas son algunas de sus pantallas.</p>
+      <p class="note" data-reveal="up">Capturas reales de la plataforma, hechas con una cuenta de prueba.</p>
+    </header>
+    <div data-mount="recorrido"><!--mount:recorrido--><div class="tour" data-tour><div class="tour__stage" id="tour-stage" aria-live="polite"><figure class="tour__slide is-active" data-i="0" data-id="escritorio" aria-roledescription="diapositiva" aria-label="1 de 7: Panel"><div class="tour__media tour__media--video"><div class="tour__pan" data-parallax><video muted loop playsinline preload="none" poster="assets/video/ui-escritorio.jpg" data-src="assets/video/ui-escritorio.mp4" aria-hidden="true"></video></div></div><figcaption class="tour__fig"><h3 class="tour__name">Panel</h3><div class="tour__info"><p class="tour__ctx">La vista general de la organización nada más entrar.</p><h4>Qué incluye</h4><p>Impactos semanales, notas de prensa e interacción comparados con la semana anterior; resumen de notas con su estado y accesos para verlas todas o crear una nueva; últimas noticias, con una destacada; actividad social de Instagram, X, Facebook y LinkedIn.</p><h4>Cómo se usa</h4><p>Consulta de un vistazo cómo está todo, revisa el estado de tus notas y empieza una nueva desde el propio Panel.</p></div></figcaption></figure><figure class="tour__slide" data-i="1" data-id="nota" aria-roledescription="diapositiva" aria-label="2 de 7: Crear nota de prensa"><div class="tour__media tour__media--video"><div class="tour__pan" data-parallax><video muted loop playsinline preload="none" poster="assets/video/ui-nota.jpg" data-src="assets/video/ui-nota.mp4" aria-hidden="true"></video></div></div><figcaption class="tour__fig"><h3 class="tour__name">Crear nota de prensa</h3><div class="tour__info"><p class="tour__ctx">El punto de partida de cada comunicación.</p><h4>Qué incluye</h4><p>Formulario con los datos clave, borrador generado con IA, entrada por teclado o dictado, editor con imágenes, y botones para publicar, enviar o exportar a PDF.</p><h4>Cómo se usa</h4><p>Completa los campos obligatorios, genera el borrador, revísalo y decide si lo publicas, lo envías o lo exportas.</p></div></figcaption></figure><figure class="tour__slide" data-i="2" data-id="revision" aria-roledescription="diapositiva" aria-label="3 de 7: Revisión editorial"><div class="tour__media tour__media--video"><div class="tour__pan" data-parallax><video muted loop playsinline preload="none" poster="assets/video/ui-revision.jpg" data-src="assets/video/ui-revision.mp4" aria-hidden="true"></video></div></div><figcaption class="tour__fig"><h3 class="tour__name">Revisión editorial</h3><div class="tour__info"><p class="tour__ctx">El circuito de aprobación del equipo.</p><h4>Qué incluye</h4><p>Recuento de notas en cola, pendientes de firma, aprobadas y rechazadas; búsqueda por título; filtro por estado; consulta en PDF, descarga y decisión sobre cada nota.</p><h4>Cómo se usa</h4><p>Quien tiene permiso de aprobación revisa cada nota y la aprueba o la rechaza.</p></div></figcaption></figure><figure class="tour__slide" data-i="3" data-id="envios" aria-roledescription="diapositiva" aria-label="4 de 7: Envíos"><div class="tour__media tour__media--video"><div class="tour__pan" data-parallax><video muted loop playsinline preload="none" poster="assets/video/ui-envios.jpg" data-src="assets/video/ui-envios.mp4" aria-hidden="true"></video></div></div><figcaption class="tour__fig"><h3 class="tour__name">Envíos</h3><div class="tour__info"><p class="tour__ctx">La bandeja de comunicaciones con los medios.</p><h4>Qué incluye</h4><p>Recibidos, enviados y programados; redacción con destinatarios y grupos de contactos; adjuntos; importación de contactos desde CSV o Google Contacts.</p><h4>Cómo se usa</h4><p>Redacta el envío, adjunta la nota y envíalo al momento o prográmalo para más tarde.</p></div></figcaption></figure><figure class="tour__slide" data-i="4" data-id="calendario" aria-roledescription="diapositiva" aria-label="5 de 7: Calendario"><div class="tour__media tour__media--video"><div class="tour__pan" data-parallax><video muted loop playsinline preload="none" poster="assets/video/ui-calendario.jpg" data-src="assets/video/ui-calendario.mp4" aria-hidden="true"></video></div></div><figcaption class="tour__fig"><h3 class="tour__name">Calendario</h3><div class="tour__info"><p class="tour__ctx">La planificación de las publicaciones en redes.</p><h4>Qué incluye</h4><p>Vista semanal, mensual o personalizada; filtro por red social; editor con un texto propio para cada red, avisos antes de programar y vista previa por red.</p><h4>Cómo se usa</h4><p>Crea una publicación, elige las redes y la fecha, y prográmala.</p></div></figcaption></figure><figure class="tour__slide" data-i="5" data-id="noticias" aria-roledescription="diapositiva" aria-label="6 de 7: Noticias"><div class="tour__media tour__media--video"><div class="tour__pan" data-parallax><video muted loop playsinline preload="none" poster="assets/video/ui-noticias.jpg" data-src="assets/video/ui-noticias.mp4" aria-hidden="true"></video></div></div><figcaption class="tour__fig"><h3 class="tour__name">Noticias</h3><div class="tour__info"><p class="tour__ctx">El seguimiento de lo que publican los medios.</p><h4>Qué incluye</h4><p>Búsqueda por palabras clave, comunidad, provincia, localidad y fechas; resultados paginados; descarga del boletín en PDF.</p><h4>Cómo se usa</h4><p>Acota la búsqueda, revisa las noticias encontradas y descarga el boletín para compartirlo.</p></div></figcaption></figure><figure class="tour__slide" data-i="6" data-id="analiticas" aria-roledescription="diapositiva" aria-label="7 de 7: Analíticas"><div class="tour__media tour__media--video"><div class="tour__pan" data-parallax><video muted loop playsinline preload="none" poster="assets/video/ui-analiticas.jpg" data-src="assets/video/ui-analiticas.mp4" aria-hidden="true"></video></div></div><figcaption class="tour__fig"><h3 class="tour__name">Analíticas</h3><div class="tour__info"><p class="tour__ctx">La evolución de tus redes sociales.</p><h4>Qué incluye</h4><p>Seguidores, seguidos, publicaciones y visitas; periodos rápidos (ayer, esta semana, este mes…) o a medida; gráfico de crecimiento; métricas adicionales y por publicación.</p><h4>Cómo se usa</h4><p>Selecciona las redes y el periodo y compara cómo evoluciona cada canal.</p></div></figcaption></figure><button class="tour__arrow tour__arrow--prev" type="button" aria-label="Pantalla anterior"><svg class="ico ico--flip" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button><button class="tour__arrow tour__arrow--next" type="button" aria-label="Pantalla siguiente"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button></div><div class="tour__caption"><span class="tour__count"><b data-tour-num>01</b> / 07</span><p class="tour__title" data-tour-title>Panel</p><button class="btn btn--line tour__open" type="button" aria-haspopup="dialog">Ver módulo<svg class="ico ico--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button></div><div class="tour__strip" role="tablist" aria-label="Pantallas de Notradi"><button class="tour__thumb is-active" type="button" role="tab" aria-selected="true" tabindex="0" data-i="0" aria-controls="tour-stage"><span class="tour__thumb-img"><img src="assets/img/ui-escritorio-800.webp" alt="" loading="lazy" decoding="async"></span><span class="tour__thumb-label">Panel</span></button><button class="tour__thumb" type="button" role="tab" aria-selected="false" tabindex="-1" data-i="1" aria-controls="tour-stage"><span class="tour__thumb-img"><img src="assets/img/ui-nota-800.webp" alt="" loading="lazy" decoding="async"></span><span class="tour__thumb-label">Crear nota de prensa</span></button><button class="tour__thumb" type="button" role="tab" aria-selected="false" tabindex="-1" data-i="2" aria-controls="tour-stage"><span class="tour__thumb-img"><img src="assets/img/ui-revision-800.webp" alt="" loading="lazy" decoding="async"></span><span class="tour__thumb-label">Revisión editorial</span></button><button class="tour__thumb" type="button" role="tab" aria-selected="false" tabindex="-1" data-i="3" aria-controls="tour-stage"><span class="tour__thumb-img"><img src="assets/img/ui-envios-800.webp" alt="" loading="lazy" decoding="async"></span><span class="tour__thumb-label">Envíos</span></button><button class="tour__thumb" type="button" role="tab" aria-selected="false" tabindex="-1" data-i="4" aria-controls="tour-stage"><span class="tour__thumb-img"><img src="assets/img/ui-calendario-800.webp" alt="" loading="lazy" decoding="async"></span><span class="tour__thumb-label">Calendario</span></button><button class="tour__thumb" type="button" role="tab" aria-selected="false" tabindex="-1" data-i="5" aria-controls="tour-stage"><span class="tour__thumb-img"><img src="assets/img/ui-noticias-800.webp" alt="" loading="lazy" decoding="async"></span><span class="tour__thumb-label">Noticias</span></button><button class="tour__thumb" type="button" role="tab" aria-selected="false" tabindex="-1" data-i="6" aria-controls="tour-stage"><span class="tour__thumb-img"><img src="assets/img/ui-analiticas-800.webp" alt="" loading="lazy" decoding="async"></span><span class="tour__thumb-label">Analíticas</span></button></div></div><!--/mount:recorrido--></div>
+    <aside class="cta-band" data-reveal="up" aria-labelledby="cta-title">
+      <p class="cta-band__kicker">Pide una demo</p>
+      <h2 class="cta-band__title display" id="cta-title">¿Lo vemos con <em>tu equipo</em>?</h2>
+      <p class="cta-band__text">Te enseñamos Notradi y resolvemos tus dudas sobre cómo encaja en tu forma de trabajar.</p>
+      <div class="cta-band__actions">
+        <a class="btn btn--solid" href="#contacto" data-interes="Demo de Notradi">Pide una demo<svg class="ico ico--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--line" href="https://app.notradi.es/" rel="noopener">Acceder a Notradi</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- =============================== 07 · CONTACTO =============================== -->
+<section class="scene contact" id="contacto" data-scene="light" aria-labelledby="contact-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="chapter" data-reveal="up">07 — Contacto</p>
+      <h2 class="display display--xl" id="contact-title" data-lines>
+        <span class="line"><span>Hablemos de</span></span>
+        <span class="line"><span>la comunicación de</span></span>
+        <span class="line"><span><em class="rot" data-words="tu ayuntamiento|tu empresa|tu agencia|tu equipo"><span class="rot__w is-on">tu ayuntamiento</span></em></span></span>
+      </h2>
+    </header>
+    <div class="contact__grid">
+      <form class="form" id="contact-form" action="api/contacto.php" method="post" novalidate data-reveal="up">
+        <div class="form__grid">
+          <div class="field">
+            <label for="f-nombre">Nombre</label>
+            <input id="f-nombre" name="nombre" type="text" autocomplete="name" required maxlength="120" aria-describedby="e-nombre">
+            <p class="field__err" id="e-nombre"></p>
+          </div>
+          <div class="field">
+            <label for="f-empresa">Empresa u organización</label>
+            <input id="f-empresa" name="empresa" type="text" autocomplete="organization" required maxlength="160" aria-describedby="e-empresa">
+            <p class="field__err" id="e-empresa"></p>
+          </div>
+          <div class="field">
+            <label for="f-email">Correo electrónico</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160" aria-describedby="e-email">
+            <p class="field__err" id="e-email"></p>
+          </div>
+          <div class="field">
+            <label for="f-tel">Teléfono <span class="field__opt">(opcional)</span></label>
+            <input id="f-tel" name="telefono" type="tel" autocomplete="tel" maxlength="40" aria-describedby="e-tel">
+            <p class="field__err" id="e-tel"></p>
+          </div>
+          <div class="field field--full">
+            <label for="f-mensaje">Mensaje</label>
+            <textarea id="f-mensaje" name="mensaje" rows="5" required maxlength="4000" aria-describedby="e-mensaje"></textarea>
+            <p class="field__err" id="e-mensaje"></p>
+          </div>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="f-web">Deja este campo vacío</label>
+          <input id="f-web" name="web" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <input type="hidden" name="t0" value="">
+        <div class="check">
+          <input id="f-priv" name="privacidad" type="checkbox" value="1" required aria-describedby="e-priv">
+          <label for="f-priv">He leído y acepto la <a href="legal.html#privacidad" data-legal="privacidad">política de privacidad</a>.</label>
+          <p class="field__err" id="e-priv"></p>
+        </div>
+        <div class="form__foot">
+          <button class="btn btn--solid form__submit" type="submit"><span class="btn__label">Enviar mensaje</span><svg class="ico ico--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <aside class="contact__aside" data-reveal="up" style="--d:.1s">
+        <div class="contact__box">
+          <h3 class="contact__h">¿Ya usas Notradi?</h3>
+          <p>Entra en el espacio de trabajo de tu organización.</p>
+          <a class="link-arrow" href="https://app.notradi.es/" rel="noopener">Acceder a Notradi<svg class="ico ico--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="contact__box" data-contact-data hidden>
+          <h3 class="contact__h">Contacto</h3>
+          <ul class="contact__list" role="list" data-contact-list></ul>
+        </div>
+        <div class="contact__box" data-social-box hidden>
+          <h3 class="contact__h">Redes sociales</h3>
+          <ul class="socials" role="list" data-mount="redes"><!--mount:redes--><!--/mount:redes--></ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- =============================== PIE =============================== -->
+<footer class="footer scene" data-scene="brand" aria-labelledby="footer-title">
+  <div class="footer__mark" aria-hidden="true"><img src="assets/img/notra-emblem-mark.webp" alt="" width="1100" height="1126" loading="lazy" decoding="async"></div>
+  <div class="wrap">
+    <div class="footer__top">
+      <p class="footer__claim display" id="footer-title">Tu comunicación,<br><em>mejor organizada.</em></p>
+      <div class="footer__actions">
+        <a class="btn btn--solid" href="#contacto" data-interes="Demo de Notradi">Pide una demo<svg class="ico ico--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--line" href="https://app.notradi.es/" rel="noopener">Acceder a Notradi</a>
+      </div>
+    </div>
+    <div class="footer__cols">
+      <div class="footer__col footer__about">
+        <a class="footer__brand" href="#inicio" aria-label="Notradi, volver al inicio"><img src="assets/img/notradi-wordmark-ink.webp" alt="Notradi" width="720" height="164" loading="lazy"></a>
+        <p>Plataforma editorial para notas de prensa, publicaciones, envíos y seguimiento, en un único espacio de trabajo.</p>
+      </div>
+      <nav class="footer__col" aria-label="Secciones">
+        <h3>Notradi</h3>
+        <ul role="list">
+          <li><a href="#que-es">Qué es Notradi</a></li>
+          <li><a href="#funciones">Funciones</a></li>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#para-quien">Para quién</a></li>
+          <li><a href="#recorrido">Recorrido</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="footer__col">
+        <h3>Acceso</h3>
+        <ul role="list">
+          <li><a href="https://app.notradi.es/" rel="noopener">Acceder a Notradi</a></li>
+          <li><a href="#contacto" data-interes="Demo de Notradi">Pide una demo</a></li>
+        </ul>
+      </div>
+      <nav class="footer__col" aria-label="Legal">
+        <h3>Legal</h3>
+        <ul role="list">
+          <li><a href="legal.html#aviso-legal" data-legal="aviso-legal">Aviso legal</a></li>
+          <li><a href="legal.html#privacidad" data-legal="privacidad">Política de privacidad</a></li>
+          <li><a href="legal.html#cookies" data-legal="cookies">Cookies</a></li>
+        </ul>
+      </nav>
+      <div class="footer__col" data-social-box hidden>
+        <h3>Síguenos</h3>
+        <ul class="socials" role="list" data-mount="redes"><!--mount:redes--><!--/mount:redes--></ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© <span data-year>2026</span> Notradi. Todos los derechos reservados.</p>
+      <p>Las pantallas de esta web son capturas reales de app.notradi.es hechas con una cuenta de prueba. Los textos de ejemplo son inventados y las fotos de los medios aparecen difuminadas.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= Panel lateral (fichas del recorrido y textos legales) ================= -->
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+  <div class="drawer__scrim" data-drawer-close></div>
+  <div class="drawer__panel" tabindex="-1">
+    <button class="drawer__close" type="button" data-drawer-close aria-label="Cerrar panel"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div class="drawer__content" id="drawer-content"></div>
+  </div>
+</div>
+
+<!-- ================= Scripts ================= -->
+<script src="data/site-data.js?v=20261221"></script>
+<script src="data/legal.js?v=20261221"></script>
+<script src="js/render.js?v=20261221"></script>
+<script src="js/main.js?v=20261221"></script>
+</body>
+</html>

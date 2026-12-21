@@ -1,0 +1,6 @@
+Francy (© 2023 Catalyst Co.) y Bagier (© 2024 Alfinart) son tipografías COMERCIALES.
+No son software libre: su uso en la web (incrustadas como webfont) debe estar cubierto
+por la licencia que tenga el titular de la web (p. ej., la suscripción o compra con la
+que se descargaron). Los archivos .woff2 de esta carpeta son subconjuntos (latín y
+signos del español) generados a partir de las fuentes instaladas en el equipo del
+diseñador. No los redistribuyas fuera de esta web.
