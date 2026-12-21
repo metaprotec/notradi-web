@@ -1,7 +1,11 @@
 FROM php:8.3-apache
 
 # Activar módulos de Apache
-RUN a2enmod rewrite headers expires
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libonig-dev \
+    && docker-php-ext-install mbstring \
+    && rm -rf /var/lib/apt/lists/* \
+    && a2enmod rewrite headers expires
 
 # Establecer directorio de trabajo
 WORKDIR /var/www/html
