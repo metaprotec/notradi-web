@@ -38,12 +38,15 @@ jobs:
         run: |
           set -e
 
+          test -f /etc/notradi/notradi.env
+
           docker stop notradi-web-publica
           docker rm notradi-web-publica
 
           docker run -d \
             --name notradi-web-publica \
             --restart unless-stopped \
+            --env-file /etc/notradi/notradi.env \
             -p 172.20.10.224:8082:80 \
             notradi-html:${{ github.sha }}
 

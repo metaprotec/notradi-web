@@ -29,7 +29,7 @@ if (!notra_same_origin()) {
 }
 
 $cfg = notra_cfg();
-if (!$cfg) { notra_log('no se encuentra privado/config.php'); notra_out(502, false, $GENERIC_FAIL); }
+if (!$cfg) { notra_log('no se encuentra privado/config.php o su archivo .env'); notra_out(502, false, $GENERIC_FAIL); }
 
 // --- campos ---------------------------------------------------------------
 $d = [
@@ -73,7 +73,7 @@ $fromName = (string)($cfg['remitente']['nombre'] ?? 'Web');
 $to = array_values(array_filter((array)($cfg['destinatarios'] ?? []), function ($x) { return filter_var($x, FILTER_VALIDATE_EMAIL); }));
 $dominio = (string)($cfg['dominio'] ?? ($_SERVER['HTTP_HOST'] ?? 'web'));
 if (!filter_var($from, FILTER_VALIDATE_EMAIL) || !$to) {
-  notra_log('configuración incompleta: falta el remitente o los destinatarios en privado/config.php');
+  notra_log('configuración incompleta: falta el remitente o los destinatarios en privado/.env');
   notra_out(502, false, $GENERIC_FAIL);
 }
 $fecha = date('d/m/Y \a \l\a\s H:i');
@@ -110,7 +110,7 @@ if ($smtp->configured()) {
   $sent = $smtp->send($from, $to, $raw);
   if (!$sent) notra_log('SMTP: ' . $smtp->error);
 } else {
-  notra_log('SMTP sin configurar (host, usuario o contraseña vacíos en privado/config.php)');
+  notra_log('SMTP sin configurar (host, usuario o contraseña vacíos en privado/.env)');
 }
 if (!$sent && !empty($cfg['usar_mail_si_falla'])) {
   $sent = notra_php_mail($to, notra_hdr($subject), implode("\r\n", $common), $body, $from);

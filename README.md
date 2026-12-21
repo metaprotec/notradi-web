@@ -55,7 +55,7 @@ data/site-data.js     window.SITE_DATA: vídeos de portada, pilares, funciones, 
 data/legal.js         window.SITE_LEGAL: textos legales (pendientes)
 legal.html            Textos legales para quien navega sin JavaScript
 api/                  Formulario: contacto.php + internos _lib, _mailer, _plantillas (bloqueados)
-privado/              config.php del correo (bloqueada al público)
+privado/              cargador de configuración y datos privados (bloqueada al público)
 assets/fonts|img|video
 tools/prerender.mjs   (opcional) copia el contenido de los datos en index.html para la versión sin JS
 tools/capturas/       (opcional) capturas reales de la app y scripts que montan los vídeos (ver su LEEME.md)
@@ -151,11 +151,12 @@ Para cambiarlas, sustituye los `@font-face` y `--font-display` / `--font-accent`
 Ahora mismo el proveedor de correo está pendiente. Los pasos son iguales en cualquier proveedor.
 
 1. **Crea un buzón remitente** en el dominio de la web, por ejemplo `web@notradi.es`. Mejor que no sea personal.
-2. **Abre** `privado/config.php` **en el servidor**, desde el Administrador de archivos del hosting, y rellena:
-   - `smtp.host`, `smtp.puerto` y `smtp.seguridad` (consulta la tabla de abajo);
-   - `smtp.usuario` (la dirección completa del buzón) y `smtp.clave` (su contraseña). **La contraseña solo se escribe en el servidor.**
-   - `remitente.email`, igual que `smtp.usuario`;
-   - `destinatarios`: a quién llegan los mensajes.
+2. **Crea un archivo `.env` privado** a partir de `.env.example` y rellena:
+   - `NOTRA_SMTP_HOST`, `NOTRA_SMTP_PORT` y `NOTRA_SMTP_SECURITY` (consulta la tabla de abajo);
+   - `NOTRA_SMTP_USERNAME` y `NOTRA_SMTP_PASSWORD`;
+   - `NOTRA_SENDER_EMAIL` y `NOTRA_RECIPIENTS`.
+   La contraseña solo debe existir en el servidor o en el archivo `.env` local, nunca en Git.
+   En el despliegue Docker, el runner carga `/etc/notradi/notradi.env` con `--env-file`.
 3. **Si puedes, mueve la carpeta `privado/`** un nivel por encima de la carpeta pública (`public_html`). `api/_lib.php` la busca en los dos sitios.
 4. **Prueba el formulario.** Si falla, busca `[notra mail]` en el registro de errores de PHP del hosting.
 
@@ -173,7 +174,7 @@ Ahora mismo el proveedor de correo está pendiente. Los pasos son iguales en cua
 | `535` | Credenciales rechazadas | Revisa el usuario (dirección completa) y la contraseña |
 | `error de conexión` / `tiempo de espera agotado` | Servidor o puerto incorrectos, o el hosting bloquea la salida | Revisa host, puerto y seguridad (465→`ssl`, 587→`tls`) |
 | `550` / `553` | El remitente no coincide con el buzón autenticado | Pon en `remitente.email` la misma dirección que en `smtp.usuario` |
-| `SMTP sin configurar` | Falta el host, el usuario o la contraseña | Completa `privado/config.php` |
+| `SMTP sin configurar` | Falta el host, el usuario o la contraseña | Completa el archivo `.env` del entorno |
 
 ### Entregabilidad (DNS del dominio que envía)
 
@@ -190,7 +191,7 @@ Ahora mismo el proveedor de correo está pendiente. Los pasos son iguales en cua
 | Titular legal (razón social, NIF, dirección) | **Pendiente: bloquea la publicación** | `data/legal.js` y `legal.html` |
 | Aviso legal, privacidad y cookies | **Pendiente: bloquea la publicación** | `data/legal.js` (`html`, `updated`) y `legal.html` |
 | Primera capa de protección de datos bajo el formulario | **Pendiente** | `data/legal.js` → `formulario` |
-| Buzón remitente, proveedor y destinatarios del formulario | **Pendiente: bloquea el formulario** | `privado/config.php` |
+| Buzón remitente, proveedor y destinatarios del formulario | **Pendiente: bloquea el formulario** | `.env` del entorno |
 | Licencias de Francy y Bagier para uso web | **Por confirmar: bloquea la publicación** | `assets/fonts/LICENCIAS-Francy-Bagier.txt` |
 | Nombre en los textos: «Notradi» (la app se llama hoy «Notra») | Se ha puesto **Notradi**, por el logotipo | `index.html`, `data/site-data.js` |
 | Correo y teléfono públicos | Pendiente (no se publica ninguno) | `data/site-data.js` → `contacto` |
