@@ -1,0 +1,33 @@
+name: Desplegar en notradi.es
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # permite lanzarlo a mano desde la pestaña Actions
+
+concurrency:
+  group: deploy-notradi
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Subir por FTP a notradi.es
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftp
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          # Solo sube lo que ha cambiado desde el último despliegue.
+          # Nunca toca los archivos que solo existen en el servidor (config.php, secretos).
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            README.md
+            privado/config.php
