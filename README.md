@@ -156,7 +156,7 @@ Ahora mismo el proveedor de correo está pendiente. Los pasos son iguales en cua
    - `NOTRA_SMTP_USERNAME` y `NOTRA_SMTP_PASSWORD`;
    - `NOTRA_SENDER_EMAIL` y `NOTRA_RECIPIENTS`.
    La contraseña solo debe existir en el servidor o en el archivo `.env` local, nunca en Git.
-   En el despliegue Docker, el runner carga `/etc/notradi/notradi.env` con `--env-file`.
+   En la VM Flatcar, el despliegue utiliza el archivo local `/home/core/notradi-kit/notradi-web/.env` y lo pasa al contenedor mediante `--env-file`.
 3. **Si puedes, mueve la carpeta `privado/`** un nivel por encima de la carpeta pública (`public_html`). `api/_lib.php` la busca en los dos sitios.
 4. **Prueba el formulario.** Si falla, busca `[notra mail]` en el registro de errores de PHP del hosting.
 
