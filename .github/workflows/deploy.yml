@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  deploy-es:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -23,6 +23,28 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftp
           server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          # Solo sube lo que ha cambiado desde el último despliegue.
+          # Nunca toca los archivos que solo existen en el servidor (config.php, secretos).
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            README.md
+            privado/config.php
+
+  deploy-com:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Subir por FTP a notradi.com
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER_COM }}
+          username: ${{ secrets.FTP_USERNAME_COM }}
+          password: ${{ secrets.FTP_PASSWORD_COM }}
+          protocol: ftp
+          server-dir: ${{ secrets.FTP_SERVER_DIR_COM }}
           # Solo sube lo que ha cambiado desde el último despliegue.
           # Nunca toca los archivos que solo existen en el servidor (config.php, secretos).
           exclude: |
