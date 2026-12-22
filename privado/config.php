@@ -73,7 +73,7 @@ $recipients = notra_env_list(notra_env($env, 'NOTRA_RECIPIENTS'));
 $origins = notra_env_list(notra_env(
   $env,
   'NOTRA_ORIGINS',
-  'https://notradi.es,https://www.notradi.es,https://notradi.com,https://www.notradi.com'
+  'http://web.notradi.es,https://web.notradi.es'
 ));
 
 return [
